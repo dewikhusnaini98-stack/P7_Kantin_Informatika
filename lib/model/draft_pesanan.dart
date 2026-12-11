@@ -14,14 +14,18 @@ class DraftPesanan {
         'catatan': catatan,
         'item': item.map((e) => e.toJson()).toList(),
       };
+
+  factory DraftPesanan.fromJson(Map<String, dynamic> json) => DraftPesanan(
+        namaPembeli: json['nama_pembeli'] as String,
+        catatan: json['catatan'] as String?,
+        item: (json['item'] as List<dynamic>)
+            .map((e) => ItemDraft.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
 }
 
 class ItemDraft {
-  ItemDraft({
-    required this.menuId,
-    required this.porsi,
-  });
-
+  ItemDraft({required this.menuId, required this.porsi});
   final int menuId;
   final int porsi;
 
@@ -29,4 +33,9 @@ class ItemDraft {
         'menu_id': menuId,
         'porsi': porsi,
       };
+
+  factory ItemDraft.fromJson(Map<String, dynamic> json) => ItemDraft(
+        menuId: json['menu_id'] as int,
+        porsi: json['porsi'] as int,
+      );
 }
