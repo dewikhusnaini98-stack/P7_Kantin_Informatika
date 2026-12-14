@@ -1,21 +1,15 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 
-Future<String?> siapkanNotifikasi() async {
+Future<void> siapkanNotifikasi() async {
   final fcm = FirebaseMessaging.instance;
 
   final izin = await fcm.requestPermission();
 
   if (izin.authorizationStatus == AuthorizationStatus.denied) {
     debugPrint('Izin notifikasi ditolak');
-    return null;
+    return;
   }
-
-  final token = await fcm.getToken();
-
-  debugPrint('TOKEN FCM: $token');
-
-  return token;
 }
 
 final kunciNavigasi = GlobalKey<NavigatorState>();
