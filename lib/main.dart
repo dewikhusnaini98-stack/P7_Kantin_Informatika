@@ -1,3 +1,7 @@
+import 'package:firebase_core/firebase_core.dart';
+
+import 'firebase_options.dart';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -14,10 +18,18 @@ import 'repository/repo_menu_api.dart';
 import 'service/layanan_api.dart';
 import 'ui/widget/kartu_galat.dart';
 import 'ui/widget/pesan_kosong.dart';
+import 'halaman/halaman_foto_menu.dart';
+import 'halaman/halaman_lokasi.dart';
+import 'service/layanan_notifikasi.dart';
+import 'halaman/halaman_pesanan_notifikasi.dart';
 
 enum KeadaanMuat { awal, memuat, berhasil, gagal }
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   runApp(
     ChangeNotifierProvider<KeranjangState>(
       create: (_) => KeranjangState(),
@@ -34,6 +46,8 @@ class AplikasiKantin extends StatelessWidget {
     return MaterialApp(
       title: 'Kantin Informatika',
       debugShowCheckedModeBanner: false,
+      navigatorKey: kunciNavigasi,
+      scaffoldMessengerKey: kunciSnackbar,
       initialRoute: Jalur.utama,
       routes: {
         Jalur.utama: (context) => const HalamanUtama(),
@@ -49,6 +63,9 @@ class AplikasiKantin extends StatelessWidget {
 
           return HalamanRinciMenu(menu: titipan);
         },
+        '/foto-menu': (context) => const HalamanFotoMenu(),
+        '/lokasi': (context) => const HalamanLokasi(),
+        '/pesanan': (context) => const HalamanPesananNotifikasi(),
       },
     );
   }
@@ -213,9 +230,7 @@ class _HalamanMenuState extends State<HalamanMenu> {
               ],
             ),
           ),
-          Expanded(
-            child: _isiMenu(hasil),
-          ),
+          Expanded(child: _isiMenu(hasil)),
         ],
       ),
     );
@@ -274,39 +289,37 @@ class _HalamanMenuState extends State<HalamanMenu> {
     if (_tampilGrid) {
       return LayoutBuilder(
         builder: (context, batasan) {
-                      final jumlahKolom = batasan.maxWidth < 360
-                          ? 1
-                          : batasan.maxWidth < 600
-                          ? 2
-                          : batasan.maxWidth < 900
-                          ? 3
-                          : 4;
-                      final rasio = jumlahKolom == 1 ? 2.5 : 1.3;
-                      return GridView.builder(
-                        padding: const EdgeInsets.all(12),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: jumlahKolom,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                          childAspectRatio: rasio,
-                        ),
-                        itemCount: hasil.length,
-                        itemBuilder: (context, indeks) {
-                          return GestureDetector(
-                            onTap: () {
-                              if (widget.onPilihMenu != null) {
-                                widget.onPilihMenu!(hasil[indeks]);
-                              } else {
-                                Navigator.of(context).pushNamed(
-                                  Jalur.rinci,
-                                  arguments: hasil[indeks],
-                                );
-                              }
-                            },
-                            child: _KartuMenuPetak(menu: hasil[indeks]),
-                          );
-                        },
-                      );
+          final jumlahKolom = batasan.maxWidth < 360
+              ? 1
+              : batasan.maxWidth < 600
+              ? 2
+              : batasan.maxWidth < 900
+              ? 3
+              : 4;
+          final rasio = jumlahKolom == 1 ? 2.5 : 1.3;
+          return GridView.builder(
+            padding: const EdgeInsets.all(12),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: jumlahKolom,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: rasio,
+            ),
+            itemCount: hasil.length,
+            itemBuilder: (context, indeks) {
+              return GestureDetector(
+                onTap: () {
+                  if (widget.onPilihMenu != null) {
+                    widget.onPilihMenu!(hasil[indeks]);
+                  } else {
+                    Navigator.of(context)
+                        .pushNamed(Jalur.rinci, arguments: hasil[indeks]);
+                  }
+                },
+                child: _KartuMenuPetak(menu: hasil[indeks]),
+              );
+            },
+          );
         },
       );
     }
@@ -320,9 +333,8 @@ class _HalamanMenuState extends State<HalamanMenu> {
             if (widget.onPilihMenu != null) {
               widget.onPilihMenu!(hasil[indeks]);
             } else {
-              Navigator.of(
-                context,
-              ).pushNamed(Jalur.rinci, arguments: hasil[indeks]);
+              Navigator.of(context)
+                  .pushNamed(Jalur.rinci, arguments: hasil[indeks]);
             }
           },
         );

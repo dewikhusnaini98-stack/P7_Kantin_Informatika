@@ -7,6 +7,7 @@ import '../konfigurasi.dart';
 import '../model/menu.dart';
 import '../model/draft_pesanan.dart';
 import '../model/pesanan.dart';
+import 'package:image_picker/image_picker.dart';
 
 class LayananApi {
   Future<http.Response> _kirim(
@@ -108,4 +109,29 @@ class LayananApi {
 
     _lemparGalat(tanggapan);
   }
+
+Future<String> unggahFoto(int idMenu, XFile foto) async {
+  final permintaan = http.MultipartRequest(
+    'POST',
+    Uri.parse('$alamatDasar/api/menu/$idMenu/foto'),
+  )
+    ..headers['Accept'] = 'application/json'
+    ..files.add(
+      await http.MultipartFile.fromPath('foto', foto.path),
+    );
+
+  final respons = await http.Response.fromStream(
+    await permintaan.send().timeout(
+      const Duration(seconds: 30),
+    ),
+  );
+
+  if (respons.statusCode != 200) {
+    _lemparGalat(respons);
+  }
+
+  final tubuh = jsonDecode(respons.body) as Map<String, dynamic>;
+  return tubuh['data']['foto_url'] as String;
+}
+
 }
