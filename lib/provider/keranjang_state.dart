@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../model/item_keranjang.dart';
 import '../model/menu.dart';
+import '../logika/hitung.dart';
 
 class KeranjangState extends ChangeNotifier {
   static const int batasPorsiPerMenu = 10;
@@ -15,8 +16,7 @@ class KeranjangState extends ChangeNotifier {
   int get totalPorsi =>
       _items.values.fold(0, (total, item) => total + item.jumlah);
 
-  int get totalHarga =>
-      _items.values.fold(0, (total, item) => total + item.subtotal);
+int get totalHarga => hitungTotal(items);
 
   int jumlahUntuk(int menuId) => _items[menuId]?.jumlah ?? 0;
 

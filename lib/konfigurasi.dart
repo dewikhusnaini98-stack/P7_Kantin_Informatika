@@ -1,2 +1,6 @@
-const String alamatDasar = 'https://lkm-kantin-backend.shinboyman28.workers.dev';
-//const String alamatDasar = 'http://10.255.255.1:8000';
+import 'package:flutter/services.dart';
+
+final String alamatDasar = switch (appFlavor) {
+  'dev' => 'https://lkm-kantin-backend.shinboyman28.workers.dev',
+  _ => 'https://lkm-kantin-backend.shinboyman28.workers.dev',
+};

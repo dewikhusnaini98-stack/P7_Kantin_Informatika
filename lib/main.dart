@@ -30,6 +30,9 @@ Future<void> main() async {
 
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
+  siapkanNotifikasi();
+dengarkanNotifikasi();
+
   runApp(
     ChangeNotifierProvider<KeranjangState>(
       create: (_) => KeranjangState(),

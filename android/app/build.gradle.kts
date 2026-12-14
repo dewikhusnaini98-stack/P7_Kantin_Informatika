@@ -39,6 +39,20 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+        flavorDimensions += "lingkungan"
+
+    productFlavors {
+        create("dev") {
+            dimension = "lingkungan"
+            applicationIdSuffix = ".dev"
+            resValue(type = "string", name = "app_name", value = "Kantin DEV")
+        }
+
+        create("prod") {
+            dimension = "lingkungan"
+            resValue(type = "string", name = "app_name", value = "Kantin")
+        }
+    }
 }
 
 kotlin {

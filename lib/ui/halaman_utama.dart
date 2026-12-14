@@ -7,7 +7,6 @@ import 'jalur.dart';
 import 'lencana_keranjang.dart';
 import '../main.dart';
 import '../model/menu.dart';
-import '../service/layanan_notifikasi.dart';
 
 class HalamanUtama extends StatefulWidget {
   const HalamanUtama({super.key});
@@ -19,12 +18,10 @@ class HalamanUtama extends StatefulWidget {
 class _HalamanUtamaState extends State<HalamanUtama> {
   int _indeksTab = 0;
 
-  @override
-  void initState() {
-    super.initState();
-    siapkanNotifikasi();
-    dengarkanNotifikasi();
-  }
+@override
+void initState() {
+  super.initState();
+}
 
   void _bukaRinciMenu(Menu menu) {
     Navigator.of(context).push(
